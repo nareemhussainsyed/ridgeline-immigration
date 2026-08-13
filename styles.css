@@ -1,0 +1,383 @@
+/* ===========================================
+   Ridgeline Immigration — shared stylesheet
+   =========================================== */
+
+:root {
+  --navy: #1B2B3A;
+  --navy-light: #2C4257;
+  --gold: #C48A3C;
+  --gold-light: #E0AE68;
+  --paper: #F7F4EE;
+  --paper-dim: #EFEAE0;
+  --charcoal: #23282C;
+  --sage: #5C7266;
+  --line: #D8D2C4;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--charcoal);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+img { max-width: 100%; display: block; }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+  color: var(--navy);
+}
+
+h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+h3 { font-size: 1.25rem; }
+
+p { margin: 0 0 1em; }
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.6em;
+  display: block;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Header / Nav ---------- */
+
+header.site-header {
+  background: var(--navy);
+  color: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--paper);
+}
+
+.brand .brand-mark {
+  color: var(--gold-light);
+}
+
+nav.main-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+}
+
+nav.main-nav a {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--paper);
+  opacity: 0.85;
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+
+nav.main-nav a:hover,
+nav.main-nav a.active {
+  opacity: 1;
+  border-bottom-color: var(--gold-light);
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--paper);
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  nav.main-nav { display: none; width: 100%; }
+  nav.main-nav.open { display: block; }
+  nav.main-nav ul {
+    flex-direction: column;
+    gap: 0;
+    border-top: 1px solid rgba(247,244,238,0.15);
+  }
+  nav.main-nav li { border-bottom: 1px solid rgba(247,244,238,0.1); }
+  nav.main-nav a { display: block; padding: 14px 0; }
+  .nav-inner { flex-wrap: wrap; }
+  .nav-toggle { display: block; }
+}
+
+/* ---------- Ridgeline motif (signature element) ---------- */
+
+.ridgeline-divider {
+  width: 100%;
+  display: block;
+  line-height: 0;
+}
+
+.ridgeline-divider svg { width: 100%; height: auto; display: block; }
+
+/* ---------- Hero ---------- */
+
+.hero {
+  background: linear-gradient(180deg, var(--navy) 0%, var(--navy-light) 100%);
+  color: var(--paper);
+  padding: 90px 0 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px 70px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 { color: var(--paper); max-width: 14ch; }
+
+.hero p.lede {
+  font-size: 1.15rem;
+  max-width: 46ch;
+  color: rgba(247,244,238,0.85);
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 28px;
+  border-radius: 3px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  transition: transform 0.15s, background 0.15s;
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: var(--navy);
+}
+.btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+.btn-outline {
+  border: 1.5px solid rgba(247,244,238,0.5);
+  color: var(--paper);
+  margin-left: 12px;
+}
+.btn-outline:hover { border-color: var(--paper); }
+
+/* ---------- Sections ---------- */
+
+section { padding: 72px 0; }
+
+.section-alt { background: var(--paper-dim); }
+
+.section-intro { max-width: 62ch; margin-bottom: 2.5em; }
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+}
+
+@media (max-width: 800px) {
+  .grid-3 { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
+  padding: 28px 26px;
+}
+
+.section-alt .card { background: #fff; }
+
+.card h3 { margin-bottom: 0.4em; }
+.card p { margin-bottom: 0; color: #4A4E52; font-size: 0.96rem; }
+
+.pillar-number {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* ---------- CTA band ---------- */
+
+.cta-band {
+  background: var(--navy);
+  color: var(--paper);
+  text-align: center;
+  padding: 60px 24px;
+}
+.cta-band h2 { color: var(--paper); }
+.cta-band p { color: rgba(247,244,238,0.8); max-width: 50ch; margin: 0 auto 1.6em; }
+
+/* ---------- Contact ---------- */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+@media (max-width: 800px) { .contact-grid { grid-template-columns: 1fr; } }
+
+.info-row {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 22px;
+  align-items: flex-start;
+}
+.info-row .label {
+  font-weight: 600;
+  color: var(--navy);
+  min-width: 90px;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+form.contact-form { display: flex; flex-direction: column; gap: 16px; }
+
+form.contact-form label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 4px;
+  display: block;
+}
+
+form.contact-form input,
+form.contact-form textarea,
+form.contact-form select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  border-radius: 2px;
+}
+
+form.contact-form input:focus,
+form.contact-form textarea:focus,
+form.contact-form select:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+form.contact-form button {
+  align-self: flex-start;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+/* ---------- Footer ---------- */
+
+footer.site-footer {
+  background: var(--navy);
+  color: rgba(247,244,238,0.75);
+  padding: 44px 0 28px;
+  font-size: 0.9rem;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.footer-inner .brand { color: var(--paper); }
+
+footer.site-footer .footer-links {
+  list-style: none;
+  display: flex;
+  gap: 22px;
+  padding: 0;
+  margin: 0;
+}
+
+footer.site-footer .footer-links a:hover { color: var(--gold-light); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(247,244,238,0.15);
+  padding-top: 18px;
+  font-size: 0.8rem;
+  opacity: 0.6;
+}
+
+/* ---------- Page header (non-home pages) ---------- */
+
+.page-header {
+  background: var(--navy);
+  color: var(--paper);
+  padding: 56px 0 40px;
+}
+.page-header h1 { color: var(--paper); margin-bottom: 0.3em; }
+.page-header p { color: rgba(247,244,238,0.75); max-width: 55ch; margin: 0; }
+
+/* ---------- Utility ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
